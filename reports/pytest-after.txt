@@ -1,0 +1,6 @@
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python -m pytest -q
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 9.66s
+
+Exit code: 0

@@ -1,3 +1,4 @@
+import argparse
 import re
 import shlex
 import subprocess
@@ -71,6 +72,20 @@ def run_report(
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Run the homework checks in order and record their complete output."
+    )
+    parser.add_argument("--audit-tests", action="store_true")
+    args = parser.parse_args()
+    if args.audit_tests:
+        return run_report(
+            [
+                ("Vulture on tests", module("vulture", "tests")),
+                ("Bandit on tests", module("bandit", "-r", "tests")),
+            ],
+            "test-audit-report.md",
+            "Supplemental test audit",
+        )
     return run_report(
         checks(), "static-analysis-report.md", "Static analysis and tests"
     )

@@ -1,0 +1,5 @@
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python -m black --check --diff src tests
+All done! ✨ 🍰 ✨
+17 files would be left unchanged.
+
+Exit code: 0

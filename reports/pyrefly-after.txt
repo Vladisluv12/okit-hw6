@@ -1,0 +1,5 @@
+$ pyrefly check --config pyrefly.toml
+ INFO Checking project configured at `/home/runner/work/okit-hw6/okit-hw6/pyrefly.toml`
+ INFO 0 errors (1 warning not shown)
+
+Exit code: 0
