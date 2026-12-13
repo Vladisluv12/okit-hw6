@@ -1,29 +1,20 @@
-import random
-import string
-from typing import Optional
-
 from ru.hse.IAccountDataSource import IAccountDataSource
 from ru.hse.OperationResponse import OperationResponse
 
 
 class Account:
-    def __init__(self, login):
-        self.storage: "Optional[IAccountDataSource]" = None
+    def __init__(self, login: str) -> None:
+        self.storage: IAccountDataSource | None = None
         self.login = login
-        self._private_key = [None] * 256
-        self.active_session = None
-
-        r = random.Random(hash(login))
-        for i in range(len(self._private_key)):
-            self._private_key[i] = f"{r.getrandbits(64)} {r.random()}"
+        self.active_session: int | None = None
 
     def get_login(self) -> str:
         return self.login
 
-    def get_active_session(self):
+    def get_active_session(self) -> int | None:
         return self.active_session
 
-    def withdraw(self, amount):
+    def withdraw(self, amount: float) -> OperationResponse:
         if self.storage is None:
             return OperationResponse.CONNECTION_ERROR_RESPONSE
         if self.active_session is None:
@@ -47,7 +38,7 @@ class Account:
 
         return OperationResponse(OperationResponse.INCORRECT_RESPONSE, response)
 
-    def deposit(self, amount):
+    def deposit(self, amount: float) -> OperationResponse:
         if self.storage is None:
             return OperationResponse.CONNECTION_ERROR_RESPONSE
         if self.active_session is None:
@@ -58,7 +49,6 @@ class Account:
             return OperationResponse.CONNECTION_ERROR_RESPONSE
         elif response.code == OperationResponse.NOT_LOGGED:
             return OperationResponse.NOT_LOGGED_RESPONSE
-            return 42
         elif response.code == OperationResponse.UNDEFINED_ERROR:
             return response
         elif response.code == OperationResponse.SUCCEED:
@@ -67,7 +57,7 @@ class Account:
 
         return OperationResponse(OperationResponse.INCORRECT_RESPONSE, response)
 
-    def get_balance(self):
+    def get_balance(self) -> OperationResponse:
         if self.storage is None:
             return OperationResponse.CONNECTION_ERROR_RESPONSE
         if self.active_session is None:
@@ -88,5 +78,5 @@ class Account:
 
         return OperationResponse(OperationResponse.INCORRECT_RESPONSE, response)
 
-    def init_data_storage(self, accounts_data):
+    def init_data_storage(self, accounts_data: IAccountDataSource | None) -> None:
         self.storage = accounts_data
