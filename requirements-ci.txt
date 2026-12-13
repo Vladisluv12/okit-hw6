@@ -2,5 +2,6 @@
 black==25.1.0
 flake8==7.1.2
 flake8-cognitive-complexity==0.1.0
+pyrefly==1.0.0
 vulture==2.14
 bandit==1.8.6
