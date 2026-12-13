@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.py[cod]
+.idea/
+/static-analysis-report.md
+/test-audit-report.md
+/server/*.jar
+!/server/HomeTask04Java.jar
